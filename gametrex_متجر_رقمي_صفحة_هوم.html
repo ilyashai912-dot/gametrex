@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GAMETREX — متجر ألعاب ومحتوى رقمي قانوني</title>
+  <meta name="description" content="GAMETREX متجر رقمي لبيع بطاقات شحن، أكواد هدايا، و خدمات ألعاب قانونية" />
+  <style>
+    :root{--accent:#ff5c5c;--bg:#0f1724;--card:#0b1220;--muted:#9aa4b2;--glass: rgba(255,255,255,0.04)}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, "Segoe UI", Tahoma, system-ui, sans-serif;background:linear-gradient(180deg,#071023 0%, #081428 100%);color:#e6eef6}
+    .container{max-width:1100px;margin:28px auto;padding:20px}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:54px;height:54px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(135deg,var(--accent),#ff9b5c);box-shadow:0 6px 18px rgba(255,92,92,0.14)}
+    .logo svg{width:34px;height:34px}
+    .brand h1{margin:0;font-size:20px}
+    .tag{color:var(--muted);font-size:13px}
+
+    nav{display:flex;gap:10px;align-items:center}
+    .btn{background:var(--glass);border:1px solid rgba(255,255,255,0.04);padding:8px 12px;border-radius:8px;color:inherit;cursor:pointer}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),#ff9b5c);color:#081428;border:0}
+
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:22px;margin-top:22px;align-items:center}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:20px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .hero h2{margin:0 0 8px 0;font-size:24px}
+    .hero p{margin:0;color:var(--muted)}
+
+    .search{display:flex;gap:8px;margin-top:12px}
+    .search input{flex:1;padding:10px;border-radius:10px;border:0;background:#061022;color:inherit}
+
+    .aside{background:var(--card);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .aside h3{margin:0 0 8px 0}
+    .product-list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+    .card .title{font-weight:600}
+    .price{margin-top:8px;font-weight:700}
+    .small{color:var(--muted);font-size:13px}
+    .grid-wide{grid-column:span 3}
+
+    footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .product-list{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:640px){
+      .product-list{grid-template-columns:1fr}
+      header{flex-direction:column;align-items:flex-start;gap:12px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden>
+          <!-- simple game controller logo -->
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="7" width="18" height="10" rx="3" fill="#fff" opacity="0.14" />
+            <circle cx="8.5" cy="11.5" r="1.6" fill="#fff" />
+            <path d="M15 10h.01" stroke="#fff" stroke-width="1.4" stroke-linecap="round" />
+            <rect x="10" y="9" width="6" height="4" rx="1" stroke="#fff" stroke-opacity="0.9" stroke-width="0.8" fill="none" />
+          </svg>
+        </div>
+        <div>
+          <h1>GAMETREX</h1>
+          <div class="tag">متجر رقمي لبطاقات الشحن، الأكواد، والخدمات</div>
+        </div>
+      </div>
+
+      <nav>
+        <button class="btn">الرئيسية</button>
+        <button class="btn">المنتجات</button>
+        <button class="btn">خدمات</button>
+        <button class="btn">تواصل</button>
+        <button class="btn primary">سلة (0)</button>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <div class="hero-card">
+        <h2>مرحبًا في GAMETREX — متجر آمن وقانوني</h2>
+        <p>نبيع بطاقات شحن، أكواد هدايا رسمية، وخدمات مثل تركيب سكنات وتعديلات آمنة. <strong>لا نقبل بيع أو إعادة بيع حسابات للألعاب أو المنصات</strong>.</p>
+
+        <div class="search">
+          <input id="q" placeholder="ابحث عن: بطاقات ستيم, كود ماينكرافت, سكنات..." />
+          <button class="btn primary" id="searchBtn">ابحث</button>
+        </div>
+
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button class="btn" id="popular">الأكثر مبيعًا</button>
+          <button class="btn" id="new">جديد</button>
+          <button class="btn" id="offers">عروض</button>
+        </div>
+
+      </div>
+
+      <aside class="aside">
+        <h3>عروض سريعة</h3>
+        <div class="small">اشترِ الآن واحصل على خصم عند دفع بقيمة محددة.</div>
+        <div style="margin-top:12px">
+          <div style="display:flex;gap:10px;align-items:center">
+            <div style="flex:1">
+              <div style="font-weight:700">بطاقة Steam Wallet — $25</div>
+              <div class="small">كود رسمي يتم تسليمه فورًا</div>
+            </div>
+            <button class="btn primary" onclick="addToCart('Steam $25',25)">أضف</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section style="margin-top:22px">
+      <h3>منتجات مختارة</h3>
+      <div class="product-list" id="products">
+        <!-- sample products: legal digital goods -->
+      </div>
+    </section>
+
+    <footer>
+      <div>© <strong>GAMETREX</strong> 2025 — ملاحظة: لا نبيع حسابات للمنصات. جميع المنتجات الرقمية هنا قانونية أو رُخصت.</div>
+    </footer>
+  </div>
+
+  <script>
+    // عيّن منتجات تجريبية
+    const PRODUCTS = [
+      {id:1,title:'بطاقة Steam Wallet — $25',price:25,desc:'كود رسمي يُرسل فور الدفع.'},
+      {id:2,title:'كود Minecraft Gift — Java',price:20,desc:'كود هدية لماينكرافت (نسخة Java).'},
+      {id:3,title:'سكن ماينكرافت — تركيب',price:5,desc:'خدمة تركيب سكن داخل اللعبة (قانونية).'},
+      {id:4,title:'اشتراك VPN شهري',price:3,desc:'اشتراك VPN لمساعدة اتصال الألعاب بأمان.'},
+      {id:5,title:'حزمة بطاقات هدايا (3×10$)',price:28,desc:'خفض سعري للحزم.'},
+      {id:6,title:'خدمة تغيير اسم داخل اللعبة',price:4,desc:'مساعدة تقنية وخدمة آمنة.'}
+    ];
+
+    const productsEl = document.getElementById('products');
+    const cart = [];
+
+    function renderProducts(list){
+      productsEl.innerHTML = '';
+      list.forEach(p=>{
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.innerHTML = `
+          <div class="title">${p.title}</div>
+          <div class="small">${p.desc}</div>
+          <div class="price">$${p.price.toFixed(2)}</div>
+          <div style="margin-top:10px;display:flex;gap:8px"><button class="btn" onclick='view(${p.id})'>عرض</button><button class="btn primary" onclick='addToCart(${JSON.stringify(p.title)},${p.price})'>شراء</button></div>
+        `;
+        productsEl.appendChild(div);
+      });
+    }
+
+    renderProducts(PRODUCTS);
+
+    function addToCart(title,price){
+      cart.push({title,price});
+      alert('أُضيف إلى السلة: '+title);
+      // تحديث السلة في الهيدر (بسيط)
+      document.querySelector('nav .primary').textContent = 'سلة ('+cart.length+')';
+    }
+
+    function view(id){
+      const p = PRODUCTS.find(x=>x.id===id);
+      if(!p) return; alert(p.title + '\n\n' + p.desc + '\nالسعر: $' + p.price);
+    }
+
+    // بحث بسيط
+    document.getElementById('searchBtn').addEventListener('click', ()=>{
+      const q = document.getElementById('q').value.trim().toLowerCase();
+      if(!q){ renderProducts(PRODUCTS); return; }
+      const res = PRODUCTS.filter(p=> (p.title + ' ' + p.desc).toLowerCase().includes(q));
+      renderProducts(res);
+    });
+
+    // ملاحظة قانونية واضحة عند تحميل الصفحة
+    window.addEventListener('load', ()=>{
+      console.log('GAMETREX — متجر للمحتوى الرقمي القانوني');
+    });
+  </script>
+</body>
+</html>
